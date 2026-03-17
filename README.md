@@ -1,103 +1,97 @@
-# 🎬 Movie Recommendation System (TMDB Dataset)
+# 🎬 Movie Recommendation System (Professional ML Project)
 
-AI-based **Movie Recommendation System** built with Python and Machine Learning.
-This project recommends movies similar to a user-selected movie using **Content-Based Filtering** and **Natural Language Processing (NLP)**.
+A **Machine Learning project** that recommends movies based on similarity of movie descriptions using **Natural Language Processing (NLP)** and **Content-Based Filtering**.
 
-The dataset is automatically downloaded from Kaggle using **kagglehub**, so no manual dataset download is required.
+This project follows a **professional Machine Learning project structure** similar to what is used by ML Engineers in production environments.
 
 ---
 
-# 🚀 Features
+# 📌 Features
 
 * Automatic dataset download from Kaggle
-* NLP-based movie similarity analysis
-* Content-Based Recommendation
-* Cosine Similarity matching
-* Modular pipeline (data preparation → training → recommendation)
+* Clean Machine Learning project structure
+* Data preprocessing pipeline
+* TF-IDF vectorization
+* Cosine similarity recommendation
+* Model persistence using Joblib
+* Reproducible ML workflow
+
+---
+
+# 🧠 How the AI Works
+
+The recommendation system uses **Content-Based Filtering**.
+
+Pipeline:
+
+Dataset
+↓
+Data Cleaning
+↓
+TF-IDF Feature Extraction
+↓
+Cosine Similarity Matrix
+↓
+Movie Recommendation
+
+The system analyzes the **movie overview (description)** and recommends movies with similar content.
+
+---
+
+# 📂 Project Structure
+
+```
+movie-recommendation-ml
+│
+├── data
+│   ├── raw
+│   └── processed
+│
+├── models
+│
+├── src
+│   ├── data
+│   │   └── dataset_loader.py
+│   │
+│   ├── features
+│   │   └── build_features.py
+│   │
+│   ├── models
+│   │   ├── train_model.py
+│   │   └── predict.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+### Folder Explanation
+
+| Folder         | Description                       |
+| -------------- | --------------------------------- |
+| data/raw       | Original dataset from Kaggle      |
+| data/processed | Cleaned dataset used for training |
+| src/data       | Dataset downloading script        |
+| src/features   | Data preprocessing                |
+| src/models     | Model training and prediction     |
+| models         | Saved trained models              |
 
 ---
 
 # 📊 Dataset
 
-Dataset used in this project:
+This project uses the dataset:
 
-The Movie Database (TMDB) Comprehensive Dataset
+**The Movie Database (TMDB) Comprehensive Dataset**
 
-Source:
-https://www.kaggle.com/datasets/rishabhkumar2003/the-movie-database-tmdb-comprehensive-dataset
+The dataset contains information such as:
 
-Dataset contains:
+* Movie titles
+* Movie overview (description)
+* Genres
+* Metadata
 
-* movie title
-* movie description (overview)
-* genres
-* cast and crew
-* ratings
-
-The dataset will be automatically downloaded using the **kagglehub** Python library.
-
----
-
-# 🧠 How the Recommendation Works
-
-The recommendation system works using **Content-Based Filtering**.
-
-Steps:
-
-1. Movie descriptions are processed using NLP.
-2. Text is converted to numerical vectors using **TF-IDF Vectorization**.
-3. Similarity between movies is calculated using **Cosine Similarity**.
-4. The system recommends movies with the highest similarity scores.
-
-Example:
-
-Input:
-
-Movie: Interstellar
-
-Output:
-
-Recommended Movies:
-
-* The Martian
-* Gravity
-* Arrival
-* Inception
-* Ad Astra
-
----
-
-# 📁 Project Structure
-
-movie-recommendation-ai
-
-```
-movie-recommendation-ai
-│
-├── dataset_loader.py
-├── prepare_data.py
-├── train_model.py
-├── recommend.py
-├── requirements.txt
-└── README.md
-```
-
-Explanation:
-
-dataset_loader.py
-Download dataset automatically from Kaggle.
-
-prepare_data.py
-Clean and prepare the dataset.
-
-train_model.py
-Train the machine learning model.
-
-recommend.py
-Run the movie recommendation system.
-
-requirements.txt
-List of Python dependencies.
+The dataset is downloaded automatically using `kagglehub`.
 
 ---
 
@@ -106,8 +100,8 @@ List of Python dependencies.
 Clone the repository:
 
 ```
-git clone https://github.com/yourusername/movie-recommendation-ai.git
-cd movie-recommendation-ai
+git clone https://github.com/yourusername/movie-recommendation-ml.git
+cd movie-recommendation-ml
 ```
 
 Install dependencies:
@@ -118,65 +112,91 @@ pip install -r requirements.txt
 
 ---
 
-# 📥 Download Dataset
+# 📦 Requirements
 
-Run:
+Contents of `requirements.txt`:
 
 ```
-python dataset_loader.py
+pandas
+numpy
+scikit-learn
+kagglehub
+joblib
 ```
-
-The dataset will be automatically downloaded from Kaggle and stored in the local cache.
 
 ---
 
-# 🧹 Prepare Dataset
+# 🚀 How to Run the Project
 
-Run:
+Run the pipeline in order.
+
+---
+
+## 1️⃣ Download Dataset
 
 ```
-python prepare_data.py
+python src/data/dataset_loader.py
+```
+
+This will download the dataset automatically and save it to:
+
+```
+data/raw
+```
+
+---
+
+## 2️⃣ Preprocess Dataset
+
+```
+python src/features/build_features.py
+```
+
+This step:
+
+* Cleans dataset
+* Removes missing values
+* Extracts required columns
+
+Output:
+
+```
+data/processed/movies.csv
+```
+
+---
+
+## 3️⃣ Train Model
+
+```
+python src/models/train_model.py
 ```
 
 This step will:
 
-* clean the dataset
-* remove missing values
-* generate a processed dataset
+* Convert movie descriptions to TF-IDF vectors
+* Compute cosine similarity
+* Save the trained model
+
+Output:
+
+```
+models/movie_similarity.pkl
+models/movies.pkl
+```
 
 ---
 
-# 🏋️ Train the Model
-
-Run:
+## 4️⃣ Run Recommendation
 
 ```
-python train_model.py
-```
-
-This will generate two files:
-
-```
-movies.pkl
-similarity.pkl
-```
-
-These files contain the trained recommendation model.
-
----
-
-# 🎥 Run the Recommendation System
-
-Run:
-
-```
-python recommend.py
+python src/models/predict.py
 ```
 
 Example:
 
 ```
-Enter movie name: Avatar
+Enter movie name: Interstellar
 ```
 
 Output:
@@ -184,63 +204,91 @@ Output:
 ```
 Recommended Movies
 
-Guardians of the Galaxy
-Star Trek
 The Martian
-Interstellar
 Gravity
+Arrival
+Ad Astra
+Inception
 ```
 
 ---
 
-# 📦 Requirements
+# 🧪 Example Input & Output
 
-Python libraries used:
-
-* pandas
-* numpy
-* scikit-learn
-* kagglehub
-
-Install using:
+Input:
 
 ```
-pip install -r requirements.txt
+Movie: Avatar
+```
+
+Output:
+
+```
+Recommended Movies
+1. Guardians of the Galaxy
+2. John Carter
+3. Star Trek
+4. Jupiter Ascending
+5. The Fifth Element
 ```
 
 ---
 
-# 📈 Possible Improvements
+# 🧾 .gitignore
 
-Future improvements for this project:
+Large datasets and trained models are ignored to keep the repository lightweight.
 
-* Web interface using Streamlit
-* Movie poster integration using TMDB API
-* Hybrid recommendation system
-* Deep learning recommendation using TensorFlow
-* User-based collaborative filtering
+```
+data/
+models/
+__pycache__/
+*.pyc
+```
 
 ---
 
-# 🧑‍💻 Technologies Used
+# 📈 Future Improvements
+
+Possible improvements for this project:
+
+* Build a **Movie Recommendation Web App**
+* Add **Movie Posters using TMDB API**
+* Implement **Collaborative Filtering**
+* Implement **Hybrid Recommendation System**
+* Deploy using **Docker**
+* Create a **REST API**
+
+---
+
+# 🛠 Technologies Used
 
 * Python
-* Machine Learning
-* Natural Language Processing (NLP)
-* TF-IDF Vectorization
+* Pandas
+* Scikit-Learn
+* TF-IDF Vectorizer
 * Cosine Similarity
-* Kaggle Dataset API
+* KaggleHub
+
+---
+
+# 🎯 Learning Goals
+
+This project demonstrates:
+
+* Machine Learning project structuring
+* NLP feature extraction
+* Recommendation systems
+* Reproducible ML pipelines
+* Dataset automation
 
 ---
 
 # 📜 License
 
-This project is for educational and research purposes.
-
-Dataset license belongs to TMDB and Kaggle.
+This project is open source and available under the MIT License.
 
 ---
 
-# ⭐ Author
+# ⭐ If you like this project
 
-Created as a Machine Learning portfolio project.
+Consider giving it a **star ⭐ on GitHub**!
